@@ -1,0 +1,4 @@
+## Libraries used by this project (downloaded automatically at build time)
+dependencies:
+  espressif/esp-tflite-micro: "*"
+  espressif/esp32-camera: "*"

@@ -1,0 +1,41 @@
+# ---------------------------------------------------------------
+# EdgeDigit-S3  (ESP-IDF project, built with VS Code on Windows)
+# ---------------------------------------------------------------
+
+# --- ESP-IDF build output and downloaded components (re-created by `idf.py build`) ---
+build/
+managed_components/
+# generated settings: keep sdkconfig.defaults (committed), ignore the generated files
+sdkconfig
+sdkconfig.old
+# NOTE: dependencies.lock is NOT ignored on purpose (it pins the exact library versions)
+
+# --- Editor / tool files that contain machine-specific paths ---
+.vscode/
+.clangd
+.cache/
+compile_commands.json
+*.code-workspace
+
+# --- Old copies of main.cpp kept only for personal backup ---
+main/main_*.txt
+main/*.bak
+*.bak
+*.orig
+
+# --- Python / Colab ---
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# --- Logs and temporary files ---
+*.log
+*.tmp
+*.swp
+
+# --- Operating system files ---
+.DS_Store
+Thumbs.db
+desktop.ini

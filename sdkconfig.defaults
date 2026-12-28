@@ -1,0 +1,19 @@
+# Target chip
+CONFIG_IDF_TARGET="esp32s3"
+
+# Flash: 16 MB
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+
+# Partition table: single factory app (large)
+CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
+
+# CPU frequency: 240 MHz
+CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
+
+# Compiler: optimize for performance
+CONFIG_COMPILER_OPTIMIZATION_PERF=y
+
+# PSRAM: Octal mode, 80 MHz (required for the camera)
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
