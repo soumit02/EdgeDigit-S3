@@ -264,7 +264,7 @@ EdgeDigit-S3/
 
 ### 2. Get the code
 ```bash
-git clone https://github.com/YOUR_GITHUB_USERNAME/EdgeDigit-S3.git
+git clone https://github.com/soumit02/EdgeDigit-S3.git
 cd EdgeDigit-S3
 ```
 Keep the project in a short path without spaces (for example `E:\esp\EdgeDigit-S3`) because TensorFlow Lite Micro creates long file names.
