@@ -1,19 +1,27 @@
-# Target chip
-CONFIG_IDF_TARGET="esp32s3"
+# ---------------------------------------------------------------------------
+# EdgeDigit-S3 : build defaults for ESP32-S3 N16R8 (16 MB flash, 8 MB octal PSRAM)
+# Used only when a new `sdkconfig` is generated (after `idf.py set-target esp32s3`).
+# Option names were taken from a working sdkconfig of ESP-IDF v6.1.1.
+# ---------------------------------------------------------------------------
 
-# Flash: 16 MB
+# --- Flash: 16 MB, and a large single app partition ---
+# (the firmware is about 1.07 MiB, which does not fit the default 1 MB app partition)
 CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
-
-# Partition table: single factory app (large)
 CONFIG_PARTITION_TABLE_SINGLE_APP_LARGE=y
 
-# CPU frequency: 240 MHz
+# --- CPU: 240 MHz ---
 CONFIG_ESP_DEFAULT_CPU_FREQ_MHZ_240=y
 
-# Compiler: optimize for performance
+# --- Compiler: optimise for performance (-O2) ---
 CONFIG_COMPILER_OPTIMIZATION_PERF=y
 
-# PSRAM: Octal mode, 80 MHz (required for the camera)
+# --- PSRAM: 8 MB octal PSRAM at 80 MHz (camera frames and image work buffers live here) ---
 CONFIG_SPIRAM=y
 CONFIG_SPIRAM_MODE_OCT=y
 CONFIG_SPIRAM_SPEED_80M=y
+
+# --- PSRAM heap behaviour used during development (kept explicit for reproducibility) ---
+# malloc() may also return PSRAM for big blocks; small blocks stay in internal RAM
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_SPIRAM_MALLOC_ALWAYSINTERNAL=16384
+CONFIG_SPIRAM_MALLOC_RESERVE_INTERNAL=32768

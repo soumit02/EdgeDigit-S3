@@ -32,8 +32,9 @@
 12. [Using the web dashboard](#using-the-web-dashboard)
 13. [Evaluation protocol](#evaluation-protocol)
 14. [Known limitations](#known-limitations)
-15. [Troubleshooting](#troubleshooting)
-16. [License and acknowledgements](#license-and-acknowledgements)
+15. [Roadmap](#roadmap)
+16. [Troubleshooting](#troubleshooting)
+17. [License and acknowledgements](#license-and-acknowledgements)
 
 ---
 
@@ -207,7 +208,7 @@ Rule of thumb used in this project: *small, frequently accessed data (tensor are
 
 INT8 per-digit accuracy: 0: 99.49 %, 1: 99.30 %, 2: 99.03 %, 3: 99.31 %, 4: 98.98 %, 5: 98.32 %, 6: 98.33 %, 7: 97.47 %, 8: 98.56 %, 9: 97.92 %.
 
-### On-device correctness and speed - measured on the board (240 MHz, ESP-NN on, debug `-Og` build)
+### On-device correctness and speed - measured on the board (240 MHz, ESP-NN on)
 
 | Metric | Value |
 |---|---|
@@ -219,7 +220,9 @@ INT8 per-digit accuracy: 0: 99.49 %, 1: 99.30 %, 2: 99.03 %, 3: 99.31 %, 4: 98.9
 | Frame rate with the dashboard open | 7 fps (normal) / 10 fps (fast) |
 | Tensor arena used | 49,916 B of 61,440 B |
 
-All numbers come from the serial log and the dashboard; they were measured with an unoptimized (`-Og`) build, so they are a baseline.
+All numbers come from the serial log and the dashboard during development. `sdkconfig.defaults` selects `-O2`; re-measure after a clean build of this repository and update the table if your numbers differ.
+
+<!-- TODO(author): re-measure normal/fast preprocessing time, inference time and fps after a clean-clone build. -->
 
 ### Live-camera accuracy - to be measured
 
@@ -278,7 +281,7 @@ idf.py -p COM7 flash monitor      # replace COM7 with your port
 In VS Code: open the folder, choose target `esp32s3`, then use **Build**, **Flash** and **Monitor** in the status bar.
 The first build downloads the libraries listed in `main/idf_component.yml` (internet required once).
 
-> `sdkconfig.defaults` enables the 8 MB octal PSRAM, 16 MB flash and 240 MHz. If the monitor shows `Free PSRAM: 0`, delete the generated `sdkconfig` and run `idf.py set-target esp32s3` again.
+> `sdkconfig.defaults` enables the 8 MB octal PSRAM (80 MHz), 16 MB flash with a large app partition, 240 MHz and `-O2`. If the monitor shows `Free PSRAM: 0`, delete the generated `sdkconfig` and run `idf.py set-target esp32s3` again.
 
 ### 4. Check the serial monitor
 Expected start-up lines:
@@ -335,9 +338,19 @@ HTTP endpoints used by the page: `GET /` (page), `/state` (JSON), `/frame.jpg` (
 - **Very thin or faint ink** is rejected ("low contrast") or lost at 320x240 resolution; use a dark, thick pen.
 - **One digit at a time**, written large, in the centre box; no multi-digit reading yet.
 - **The dashboard is not a true video stream**: the picture refreshes about three times per second.
-- **Unoptimized build.** Benchmarks were taken with `-Og`; image work buffers live in slower PSRAM.
+- **Image work buffers live in slower PSRAM**, and preprocessing (about 90 ms in normal mode) dominates the frame time; fast mode exists for this reason.
 - The Wi-Fi hotspot uses a fixed default password; change it for any use outside the lab.
 - Tested with one board, one camera module and one writer.
+
+## Roadmap
+
+-  Measure live accuracy on >= 100 samples per digit set and publish the confusion matrix
+-  Fine-tune on collected samples (MNIST + own data) and add a **"none" class** (11 outputs)
+-  Benchmark `-Og` vs `-O2` builds, work buffers in SRAM vs PSRAM, and ESP-NN on/off
+-  Two-core pipeline (capture/JPEG on one core, preprocessing/inference on the other) and a real MJPEG stream
+-  Quantization-aware training and a comparison with post-training quantization
+-  Multi-digit reading (segmentation) and Bengali digits
+-  Power measurement and a battery-powered, motion-triggered mode
 
 ## Troubleshooting
 
